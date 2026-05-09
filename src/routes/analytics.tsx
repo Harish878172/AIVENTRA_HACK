@@ -382,19 +382,8 @@ function AnalyticsPage() {
                 <div />
                 {heatHours.map(h => <div key={h} className="text-[8px] text-muted-foreground text-center font-mono">{h}</div>)}
                 {heatDays.map((d, di) => (
-                  <>
-                    <div key={d} className="text-[10px] text-muted-foreground self-center">{d}</div>
-                    {heatHours.map(h => {
-                      const v = heat(di, h);
-                      const color = v > 0.7 ? COLORS.critical : v > 0.5 ? COLORS.magenta : v > 0.3 ? COLORS.violet : COLORS.cyan;
-                      return (
-                        <div key={`${d}-${h}`}
-                          className="h-5 rounded-sm transition-smooth hover:scale-125 hover:z-10"
-                          style={{ background: color, opacity: 0.15 + v * 0.85, boxShadow: v > 0.7 ? `0 0 10px ${color}` : "none" }}
-                          title={`${d} ${h}:00 — ${(v * 100).toFixed(0)}%`} />
-                      );
-                    })}
-                  </>
+                  <FragmentRow key={d} d={d} di={di} />
+                ))}
                 ))}
               </div>
             </div>
