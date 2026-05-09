@@ -9,4 +9,5 @@ export const SAFELIST = [
   "bg-warning/20", "text-warning", "ring-warning/40", "border-warning",
   "bg-critical/20", "text-critical", "ring-critical/40", "border-critical",
   "bg-cyan", "bg-violet", "bg-magenta", "bg-safe", "bg-warning", "bg-critical",
+  "text-cyan", "text-violet", "text-magenta", "text-safe", "text-warning", "text-critical",
 ];
