@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DashboardLayout } from "@/components/DashboardLayout";
+import { TODEstimation } from "@/components/forensic/TODEstimation";
+import { EvidenceCorrelation } from "@/components/forensic/EvidenceCorrelation";
+import { RiskAnomalyPanel } from "@/components/forensic/RiskAnomalyPanel";
+import { QuickActionsBar } from "@/components/forensic/QuickActionsBar";
 import {
   FolderOpen, ShieldAlert, Brain, Database, ArrowUpRight,
   Stethoscope, Camera, AlertTriangle, BarChart3, ChevronRight,
@@ -72,6 +76,8 @@ function tonePill(c: string) {
 function Index() {
   return (
     <DashboardLayout>
+      <QuickActionsBar />
+
       {/* KPIs */}
       <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
         {kpis.map(({ label, value, delta, icon: Icon, color }) => (
@@ -306,6 +312,15 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* Time-of-Death Estimation + Evidence Correlation */}
+      <section className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+        <TODEstimation />
+        <EvidenceCorrelation />
+      </section>
+
+      {/* Case Risk Scoring & Anomaly Detection */}
+      <RiskAnomalyPanel />
     </DashboardLayout>
   );
 }
