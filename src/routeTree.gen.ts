@@ -13,6 +13,7 @@ import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as EvidenceRouteImport } from './routes/evidence'
+import { Route as ContradictionsRouteImport } from './routes/contradictions'
 import { Route as AutopsyRouteImport } from './routes/autopsy'
 import { Route as AnomaliesRouteImport } from './routes/anomalies'
 import { Route as AdminRouteImport } from './routes/admin'
@@ -36,6 +37,11 @@ const IntelligenceRoute = IntelligenceRouteImport.update({
 const EvidenceRoute = EvidenceRouteImport.update({
   id: '/evidence',
   path: '/evidence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContradictionsRoute = ContradictionsRouteImport.update({
+  id: '/contradictions',
+  path: '/contradictions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AutopsyRoute = AutopsyRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/anomalies': typeof AnomaliesRoute
   '/autopsy': typeof AutopsyRoute
+  '/contradictions': typeof ContradictionsRoute
   '/evidence': typeof EvidenceRoute
   '/intelligence': typeof IntelligenceRoute
   '/reports': typeof ReportsRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/anomalies': typeof AnomaliesRoute
   '/autopsy': typeof AutopsyRoute
+  '/contradictions': typeof ContradictionsRoute
   '/evidence': typeof EvidenceRoute
   '/intelligence': typeof IntelligenceRoute
   '/reports': typeof ReportsRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/anomalies': typeof AnomaliesRoute
   '/autopsy': typeof AutopsyRoute
+  '/contradictions': typeof ContradictionsRoute
   '/evidence': typeof EvidenceRoute
   '/intelligence': typeof IntelligenceRoute
   '/reports': typeof ReportsRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/anomalies'
     | '/autopsy'
+    | '/contradictions'
     | '/evidence'
     | '/intelligence'
     | '/reports'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/anomalies'
     | '/autopsy'
+    | '/contradictions'
     | '/evidence'
     | '/intelligence'
     | '/reports'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/anomalies'
     | '/autopsy'
+    | '/contradictions'
     | '/evidence'
     | '/intelligence'
     | '/reports'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AnomaliesRoute: typeof AnomaliesRoute
   AutopsyRoute: typeof AutopsyRoute
+  ContradictionsRoute: typeof ContradictionsRoute
   EvidenceRoute: typeof EvidenceRoute
   IntelligenceRoute: typeof IntelligenceRoute
   ReportsRoute: typeof ReportsRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/evidence'
       fullPath: '/evidence'
       preLoaderRoute: typeof EvidenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contradictions': {
+      id: '/contradictions'
+      path: '/contradictions'
+      fullPath: '/contradictions'
+      preLoaderRoute: typeof ContradictionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/autopsy': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AnomaliesRoute: AnomaliesRoute,
   AutopsyRoute: AutopsyRoute,
+  ContradictionsRoute: ContradictionsRoute,
   EvidenceRoute: EvidenceRoute,
   IntelligenceRoute: IntelligenceRoute,
   ReportsRoute: ReportsRoute,
@@ -208,3 +229,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
