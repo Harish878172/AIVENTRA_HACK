@@ -14,6 +14,7 @@ import { Route as RiskRouteImport } from './routes/risk'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as EvidenceRouteImport } from './routes/evidence'
+import { Route as CustodyRouteImport } from './routes/custody'
 import { Route as ContradictionsRouteImport } from './routes/contradictions'
 import { Route as AutopsyRouteImport } from './routes/autopsy'
 import { Route as AnomaliesRouteImport } from './routes/anomalies'
@@ -43,6 +44,11 @@ const IntelligenceRoute = IntelligenceRouteImport.update({
 const EvidenceRoute = EvidenceRouteImport.update({
   id: '/evidence',
   path: '/evidence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustodyRoute = CustodyRouteImport.update({
+  id: '/custody',
+  path: '/custody',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContradictionsRoute = ContradictionsRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/anomalies': typeof AnomaliesRoute
   '/autopsy': typeof AutopsyRoute
   '/contradictions': typeof ContradictionsRoute
+  '/custody': typeof CustodyRoute
   '/evidence': typeof EvidenceRoute
   '/intelligence': typeof IntelligenceRoute
   '/reports': typeof ReportsRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/anomalies': typeof AnomaliesRoute
   '/autopsy': typeof AutopsyRoute
   '/contradictions': typeof ContradictionsRoute
+  '/custody': typeof CustodyRoute
   '/evidence': typeof EvidenceRoute
   '/intelligence': typeof IntelligenceRoute
   '/reports': typeof ReportsRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/anomalies': typeof AnomaliesRoute
   '/autopsy': typeof AutopsyRoute
   '/contradictions': typeof ContradictionsRoute
+  '/custody': typeof CustodyRoute
   '/evidence': typeof EvidenceRoute
   '/intelligence': typeof IntelligenceRoute
   '/reports': typeof ReportsRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/anomalies'
     | '/autopsy'
     | '/contradictions'
+    | '/custody'
     | '/evidence'
     | '/intelligence'
     | '/reports'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/anomalies'
     | '/autopsy'
     | '/contradictions'
+    | '/custody'
     | '/evidence'
     | '/intelligence'
     | '/reports'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/anomalies'
     | '/autopsy'
     | '/contradictions'
+    | '/custody'
     | '/evidence'
     | '/intelligence'
     | '/reports'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   AnomaliesRoute: typeof AnomaliesRoute
   AutopsyRoute: typeof AutopsyRoute
   ContradictionsRoute: typeof ContradictionsRoute
+  CustodyRoute: typeof CustodyRoute
   EvidenceRoute: typeof EvidenceRoute
   IntelligenceRoute: typeof IntelligenceRoute
   ReportsRoute: typeof ReportsRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/evidence'
       fullPath: '/evidence'
       preLoaderRoute: typeof EvidenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/custody': {
+      id: '/custody'
+      path: '/custody'
+      fullPath: '/custody'
+      preLoaderRoute: typeof CustodyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contradictions': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnomaliesRoute: AnomaliesRoute,
   AutopsyRoute: AutopsyRoute,
   ContradictionsRoute: ContradictionsRoute,
+  CustodyRoute: CustodyRoute,
   EvidenceRoute: EvidenceRoute,
   IntelligenceRoute: IntelligenceRoute,
   ReportsRoute: ReportsRoute,
