@@ -12,6 +12,7 @@ import { AIAssistantOrb } from "@/components/fx/AIAssistantOrb";
 
 const nav = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/autopsy", label: "Autopsy Analysis", icon: Stethoscope },
   { to: "/evidence", label: "Digital Evidence", icon: Database },
   { to: "/timeline", label: "Timeline", icon: Clock },
