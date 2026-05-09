@@ -312,6 +312,15 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* Time-of-Death Estimation + Evidence Correlation */}
+      <section className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+        <TODEstimation />
+        <EvidenceCorrelation />
+      </section>
+
+      {/* Case Risk Scoring & Anomaly Detection */}
+      <RiskAnomalyPanel />
     </DashboardLayout>
   );
 }
