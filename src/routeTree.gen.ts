@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TimelineRouteImport } from './routes/timeline'
+import { Route as RiskRouteImport } from './routes/risk'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as EvidenceRouteImport } from './routes/evidence'
@@ -22,6 +23,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const TimelineRoute = TimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiskRoute = RiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReportsRoute = ReportsRouteImport.update({
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/evidence': typeof EvidenceRoute
   '/intelligence': typeof IntelligenceRoute
   '/reports': typeof ReportsRoute
+  '/risk': typeof RiskRoute
   '/timeline': typeof TimelineRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/evidence': typeof EvidenceRoute
   '/intelligence': typeof IntelligenceRoute
   '/reports': typeof ReportsRoute
+  '/risk': typeof RiskRoute
   '/timeline': typeof TimelineRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/evidence': typeof EvidenceRoute
   '/intelligence': typeof IntelligenceRoute
   '/reports': typeof ReportsRoute
+  '/risk': typeof RiskRoute
   '/timeline': typeof TimelineRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/evidence'
     | '/intelligence'
     | '/reports'
+    | '/risk'
     | '/timeline'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/evidence'
     | '/intelligence'
     | '/reports'
+    | '/risk'
     | '/timeline'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/evidence'
     | '/intelligence'
     | '/reports'
+    | '/risk'
     | '/timeline'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   EvidenceRoute: typeof EvidenceRoute
   IntelligenceRoute: typeof IntelligenceRoute
   ReportsRoute: typeof ReportsRoute
+  RiskRoute: typeof RiskRoute
   TimelineRoute: typeof TimelineRoute
 }
 
@@ -154,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/timeline'
       fullPath: '/timeline'
       preLoaderRoute: typeof TimelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risk': {
+      id: '/risk'
+      path: '/risk'
+      fullPath: '/risk'
+      preLoaderRoute: typeof RiskRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reports': {
@@ -224,8 +244,19 @@ const rootRouteChildren: RootRouteChildren = {
   EvidenceRoute: EvidenceRoute,
   IntelligenceRoute: IntelligenceRoute,
   ReportsRoute: ReportsRoute,
+  RiskRoute: RiskRoute,
   TimelineRoute: TimelineRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
