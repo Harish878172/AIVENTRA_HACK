@@ -26,7 +26,7 @@ const nav = [
   { to: "/admin", label: "Secure Access", icon: ShieldCheck },
 ] as const;
 
-export function DashboardLayout({ children, title, subtitle }: { children: ReactNode; title?: string; subtitle?: string; }) {
+export function DashboardLayout({ children, title, subtitle }: { children: ReactNode; title?: ReactNode; subtitle?: ReactNode; }) {
   const { pathname } = useLocation();
 
   return (
