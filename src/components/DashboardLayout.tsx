@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import {
   LayoutDashboard, Stethoscope, Database, Clock, AlertTriangle,
   Network, FileText, ShieldCheck, Bell, Search, Sparkles,
-  GitCompareArrows, Gauge, Link2, Bot, MapPin
+  GitCompareArrows, Gauge, Link2, Bot, MapPin, BarChart3
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { CursorSpotlight } from "@/components/fx/CursorSpotlight";
