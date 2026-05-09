@@ -402,7 +402,6 @@ function AnalyticsPage() {
                 {heatDays.map((d, di) => (
                   <FragmentRow key={d} d={d} di={di} />
                 ))}
-                ))}
               </div>
             </div>
           </div>
