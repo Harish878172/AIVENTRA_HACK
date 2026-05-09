@@ -10,10 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TimelineRouteImport } from './routes/timeline'
+import { Route as RiskRouteImport } from './routes/risk'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as IntelligenceRouteImport } from './routes/intelligence'
+import { Route as GeoRouteImport } from './routes/geo'
 import { Route as EvidenceRouteImport } from './routes/evidence'
+import { Route as CustodyRouteImport } from './routes/custody'
+import { Route as ContradictionsRouteImport } from './routes/contradictions'
 import { Route as AutopsyRouteImport } from './routes/autopsy'
+import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AnomaliesRouteImport } from './routes/anomalies'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
@@ -21,6 +26,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const TimelineRoute = TimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiskRoute = RiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReportsRoute = ReportsRouteImport.update({
@@ -33,14 +43,34 @@ const IntelligenceRoute = IntelligenceRouteImport.update({
   path: '/intelligence',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GeoRoute = GeoRouteImport.update({
+  id: '/geo',
+  path: '/geo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EvidenceRoute = EvidenceRouteImport.update({
   id: '/evidence',
   path: '/evidence',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CustodyRoute = CustodyRouteImport.update({
+  id: '/custody',
+  path: '/custody',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContradictionsRoute = ContradictionsRouteImport.update({
+  id: '/contradictions',
+  path: '/contradictions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AutopsyRoute = AutopsyRouteImport.update({
   id: '/autopsy',
   path: '/autopsy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnomaliesRoute = AnomaliesRouteImport.update({
@@ -63,20 +93,30 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/anomalies': typeof AnomaliesRoute
+  '/assistant': typeof AssistantRoute
   '/autopsy': typeof AutopsyRoute
+  '/contradictions': typeof ContradictionsRoute
+  '/custody': typeof CustodyRoute
   '/evidence': typeof EvidenceRoute
+  '/geo': typeof GeoRoute
   '/intelligence': typeof IntelligenceRoute
   '/reports': typeof ReportsRoute
+  '/risk': typeof RiskRoute
   '/timeline': typeof TimelineRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/anomalies': typeof AnomaliesRoute
+  '/assistant': typeof AssistantRoute
   '/autopsy': typeof AutopsyRoute
+  '/contradictions': typeof ContradictionsRoute
+  '/custody': typeof CustodyRoute
   '/evidence': typeof EvidenceRoute
+  '/geo': typeof GeoRoute
   '/intelligence': typeof IntelligenceRoute
   '/reports': typeof ReportsRoute
+  '/risk': typeof RiskRoute
   '/timeline': typeof TimelineRoute
 }
 export interface FileRoutesById {
@@ -84,10 +124,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/anomalies': typeof AnomaliesRoute
+  '/assistant': typeof AssistantRoute
   '/autopsy': typeof AutopsyRoute
+  '/contradictions': typeof ContradictionsRoute
+  '/custody': typeof CustodyRoute
   '/evidence': typeof EvidenceRoute
+  '/geo': typeof GeoRoute
   '/intelligence': typeof IntelligenceRoute
   '/reports': typeof ReportsRoute
+  '/risk': typeof RiskRoute
   '/timeline': typeof TimelineRoute
 }
 export interface FileRouteTypes {
@@ -96,30 +141,45 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/anomalies'
+    | '/assistant'
     | '/autopsy'
+    | '/contradictions'
+    | '/custody'
     | '/evidence'
+    | '/geo'
     | '/intelligence'
     | '/reports'
+    | '/risk'
     | '/timeline'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin'
     | '/anomalies'
+    | '/assistant'
     | '/autopsy'
+    | '/contradictions'
+    | '/custody'
     | '/evidence'
+    | '/geo'
     | '/intelligence'
     | '/reports'
+    | '/risk'
     | '/timeline'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/anomalies'
+    | '/assistant'
     | '/autopsy'
+    | '/contradictions'
+    | '/custody'
     | '/evidence'
+    | '/geo'
     | '/intelligence'
     | '/reports'
+    | '/risk'
     | '/timeline'
   fileRoutesById: FileRoutesById
 }
@@ -127,10 +187,15 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   AnomaliesRoute: typeof AnomaliesRoute
+  AssistantRoute: typeof AssistantRoute
   AutopsyRoute: typeof AutopsyRoute
+  ContradictionsRoute: typeof ContradictionsRoute
+  CustodyRoute: typeof CustodyRoute
   EvidenceRoute: typeof EvidenceRoute
+  GeoRoute: typeof GeoRoute
   IntelligenceRoute: typeof IntelligenceRoute
   ReportsRoute: typeof ReportsRoute
+  RiskRoute: typeof RiskRoute
   TimelineRoute: typeof TimelineRoute
 }
 
@@ -141,6 +206,13 @@ declare module '@tanstack/react-router' {
       path: '/timeline'
       fullPath: '/timeline'
       preLoaderRoute: typeof TimelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risk': {
+      id: '/risk'
+      path: '/risk'
+      fullPath: '/risk'
+      preLoaderRoute: typeof RiskRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reports': {
@@ -157,6 +229,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IntelligenceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/geo': {
+      id: '/geo'
+      path: '/geo'
+      fullPath: '/geo'
+      preLoaderRoute: typeof GeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/evidence': {
       id: '/evidence'
       path: '/evidence'
@@ -164,11 +243,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EvidenceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/custody': {
+      id: '/custody'
+      path: '/custody'
+      fullPath: '/custody'
+      preLoaderRoute: typeof CustodyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contradictions': {
+      id: '/contradictions'
+      path: '/contradictions'
+      fullPath: '/contradictions'
+      preLoaderRoute: typeof ContradictionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/autopsy': {
       id: '/autopsy'
       path: '/autopsy'
       fullPath: '/autopsy'
       preLoaderRoute: typeof AutopsyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/anomalies': {
@@ -199,10 +299,15 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   AnomaliesRoute: AnomaliesRoute,
+  AssistantRoute: AssistantRoute,
   AutopsyRoute: AutopsyRoute,
+  ContradictionsRoute: ContradictionsRoute,
+  CustodyRoute: CustodyRoute,
   EvidenceRoute: EvidenceRoute,
+  GeoRoute: GeoRoute,
   IntelligenceRoute: IntelligenceRoute,
   ReportsRoute: ReportsRoute,
+  RiskRoute: RiskRoute,
   TimelineRoute: TimelineRoute,
 }
 export const routeTree = rootRouteImport
